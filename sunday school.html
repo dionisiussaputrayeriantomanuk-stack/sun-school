@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English for Sunday School: 10 Lessons for Young Learners</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6ff;--ink:#1d2b4a;--card:#fff;--sun:#ffc93c;--sky:#2d6cdf;--leaf:#2fa36b;--berry:#e0527a;--line:#cfe0f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121a2e;--ink:#eaf1ff;--card:#1c2745;--line:#33436b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15;margin:0}
+header{background:var(--sky);color:#fff;padding:2.2rem 1.2rem 1.6rem;text-align:center}
+header h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+header p{max-width:42rem;margin:.6rem auto 0}
+.hero{font-size:3rem;letter-spacing:.4rem}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--sun);display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .8rem}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-width:2.6rem;height:2.6rem;font:700 1rem Nunito;cursor:pointer}
+nav button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#1d2b4a}
+nav button:focus-visible,.card:focus-visible,.tool:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+main{max-width:60rem;margin:0 auto;padding:1.2rem}
+.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.top .big{font-size:4.5rem}
+.top h2{font-size:clamp(1.7rem,4.5vw,2.4rem)}
+.meta{color:var(--sky);font-weight:700}
+@media (prefers-color-scheme:dark){.meta{color:var(--sun)}}
+.verse{margin:1.2rem 0;padding:1.1rem 1.4rem;background:var(--sun);color:#1d2b4a;border-radius:1.4rem;font-size:1.25rem}
+.verse b{display:block;margin-top:.3rem;font-family:'Baloo 2';}
+h3{font-size:1.45rem;margin:1.8rem 0 .6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem}
+.card{background:var(--card);border:3px solid var(--line);border-radius:1.2rem;padding:.8rem .4rem;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.card:active{transform:scale(.96)}
+.card .e{display:block;font-size:3.6rem;line-height:1.2}
+.card .w{font:800 1.3rem 'Baloo 2'}
+.hint{font-size:.95rem;opacity:.8}
+.say{background:var(--leaf);color:#fff;border-radius:1.2rem;padding:.9rem 1.2rem;font:800 1.4rem 'Baloo 2'}
+.time{list-style:none;margin:0;padding:0;border-left:5px solid var(--sky);margin-left:.5rem}
+.time li{background:var(--card);margin:0 0 .7rem .9rem;padding:.7rem 1rem;border-radius:1rem;border:2px solid var(--line);position:relative}
+.time li::before{content:"";position:absolute;left:-1.5rem;top:1.1rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--sun);border:3px solid var(--sky)}
+.time .m{display:inline-block;background:var(--sky);color:#fff;border-radius:999px;padding:0 .7rem;font-weight:700;font-size:.9rem;margin-right:.4rem}
+.time label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.time input{width:1.3rem;height:1.3rem;margin-top:.3rem;accent-color:var(--leaf)}
+.time input:checked+span{opacity:.55;text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:1rem 1.2rem}
+.box h4{margin:0 0 .3rem;font:800 1.2rem 'Baloo 2'}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.8rem 0}
+.tool{border:0;background:var(--berry);color:#fff;border-radius:999px;padding:.6rem 1.3rem;font:800 1rem Nunito;cursor:pointer}
+.tool.alt{background:var(--sky)}
+footer{text-align:center;padding:1.5rem;opacity:.75;font-size:.9rem}
+@media print{nav,.tools,header .hero{display:none}.panel{display:block!important;break-after:page}.verse{border:2px solid #000}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .12s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero" aria-hidden="true">📖🌈⭐</div>
+  <h1>Let's Learn English with God's Word</h1>
+  <p>10 Sunday school lessons for young learners (ages 6–10). Each meeting lasts 90 minutes and mixes a Bible story, picture vocabulary, songs, games and crafts.</p>
+</header>
+<nav id="tabs" aria-label="Lessons"></nav>
+<main id="main"></main>
+<footer>Bible verses: King James Version (public domain), shortened for young learners. Tap any picture card to hear the word.</footer>
+
+<script>
+const L=[
+{t:"God Made Everything",e:"🌍",ref:"Genesis 1:1",v:"In the beginning God created the heaven and the earth.",
+ w:[["☀️","sun"],["🌙","moon"],["⭐","star"],["🌳","tree"],["🐟","fish"],["🐦","bird"]],
+ s:"I see a ___.",story:"God makes light, sky, sea, plants, animals and people in six days. Tell it with a big picture for each day. After each day say, “God made it. It is good!”",
+ g:"Creation Hunt: hide picture cards around the room. Children find one and say “I see a tree!”",c:"Paper plate world: colour a plate blue and green, then glue a sun, a tree, a fish and a bird on it."},
+{t:"God Made Me",e:"🧒",ref:"Psalm 139:14",v:"I will praise thee; for I am fearfully and wonderfully made.",
+ w:[["🙂","head"],["👀","eyes"],["👂","ears"],["✋","hands"],["🦶","feet"],["❤️","heart"]],
+ s:"I have two ___.",story:"God knows us and made every part of us. Use a big body outline on the board. Add one body part at a time while children point to their own.",
+ g:"“Teacher says” with a twist: “Touch your ears!” Only follow when the leader begins with “God says”.",c:"Trace one hand on paper. On each finger write one thing you can do for God (pray, sing, help, share, smile)."},
+{t:"Noah and the Big Boat",e:"🚢",ref:"Genesis 9:13",v:"I do set my bow in the cloud.",
+ w:[["🌈","rainbow"],["🐘","elephant"],["🦒","giraffe"],["🕊️","dove"],["🌧️","rain"],["🚢","ark"]],
+ s:"The ___ is big. The ___ is small.",story:"Noah builds an ark and animals come in two by two. After the rain, God puts a rainbow in the sky as a promise. Let children make animal sounds as they enter.",
+ g:"Two by two: each child gets an animal card and finds the partner with the same animal, saying “Are you a giraffe?”",c:"Rainbow craft: glue 7 coloured strips on a paper arch. Name every colour in English."},
+{t:"My Family",e:"👨‍👩‍👧",ref:"Ephesians 6:1",v:"Children, obey your parents in the Lord: for this is right.",
+ w:[["👩","mother"],["👨","father"],["👧","sister"],["👦","brother"],["👶","baby"],["👵","grandma"]],
+ s:"This is my ___. I love my ___.",story:"Jesus grew up in a family and obeyed Mary and Joseph. Talk about how we show love at home: helping, listening, saying thank you.",
+ g:"Family tree relay: teams race to stick family cards on a tree drawing and say “This is my mother.”",c:"Draw “My Family” and write a name label under each person. Present it to a partner."},
+{t:"David Is Brave",e:"🪨",ref:"Psalm 56:3",v:"What time I am afraid, I will trust in thee.",
+ w:[["🐑","sheep"],["🪨","stone"],["🛡️","brave"],["🧌","giant"],["🔝","big"],["🤏","small"]],
+ s:"David is small. Goliath is big. God is with me.",story:"David is a young shepherd. The giant Goliath scares everyone, but David trusts God and wins with one small stone. Use a tall chair and a stool to show big and small.",
+ g:"Big and small: call out a word, children stretch up tall for “big” and crouch for “small”. Add “brave!” with a strong pose.",c:"Stone painting: paint a smooth stone and write “God is with me” on the back."},
+{t:"Jesus Loves Me",e:"🤗",ref:"1 John 4:19",v:"We love him, because he first loved us.",
+ w:[["😀","happy"],["😢","sad"],["😠","angry"],["😨","scared"],["😴","sleepy"],["🤩","excited"]],
+ s:"I am ___. Jesus loves me.",story:"Jesus welcomes children and holds them close (Mark 10). Show faces for each feeling. Whatever we feel, Jesus loves us.",
+ g:"Feelings freeze: music plays, children dance. When it stops, show a feeling card and everyone makes that face and says “I am happy!”",c:"Feelings wheel: a paper plate with a spinner arrow and 6 faces. Spin and say “I am ___.”"},
+{t:"Jesus Shares Food",e:"🍞",ref:"Luke 6:38",v:"Give, and it shall be given unto you.",
+ w:[["🍞","bread"],["🐟","fish"],["🧺","basket"],["👦","boy"],["🤲","share"],["😋","hungry"]],
+ s:"I have bread. I want fish. Let's share!",story:"A boy gives five loaves and two fish. Jesus thanks God and feeds more than 5,000 people. Pass a basket so children can “share” bread cards.",
+ g:"Picnic market: set up a play shop with food cards. Children ask, “Can I have bread, please?” and answer, “Here you are.”",c:"Fold a paper basket and fill it with five paper loaves and two fish."},
+{t:"The Kind Neighbour",e:"🫶",ref:"Luke 10:27",v:"Thou shalt love thy neighbour as thyself.",
+ w:[["🤝","help"],["🛣️","road"],["🫏","donkey"],["🏡","neighbour"],["💛","kind"],["🧑‍🤝‍🧑","friend"]],
+ s:"I can help my ___. I am kind.",story:"A traveller is hurt on the road. Two men walk past, but a Samaritan stops to help. Act it out with three volunteers and a scarf for a bandage.",
+ g:"Kindness bingo: bingo cards with helping acts (share a pencil, open the door). Children tick them off during the week.",c:"Make a kindness coupon book with four coupons: “I will help you ___.”"},
+{t:"Jesus Calms the Storm",e:"⛈️",ref:"Isaiah 41:10",v:"Fear thou not; for I am with thee.",
+ w:[["☀️","sunny"],["🌧️","rainy"],["💨","windy"],["☁️","cloudy"],["⛵","boat"],["🌊","wave"]],
+ s:"It is ___ today. Jesus is with me.",story:"The disciples are afraid in a stormy boat while Jesus sleeps. He says, “Peace, be still,” and the sea is calm. Use a blue sheet and let children make waves, then stop.",
+ g:"Weather reporter: one child is the TV reporter, points at a weather card and says “It is windy!” Others do the actions.",c:"Weather mobile: hang sun, cloud, rain and wind shapes from a hanger with the verse on a card."},
+{t:"Jesus Is Born",e:"👼",ref:"Luke 2:11",v:"For unto you is born this day a Saviour, which is Christ the Lord.",
+ w:[["⭐","star"],["👼","angel"],["🐑","shepherd"],["🛏️","manger"],["🎁","gift"],["👶","baby"]],
+ s:"Jesus is a baby. God gave us a gift.",story:"Angels tell shepherds the good news. They follow the star and find baby Jesus in a manger. Use a simple nativity scene and let children hold the figures.",
+ g:"Follow the star: hide a gold star and give clues in English (“go to the door”, “look under the chair”). The finder says “I found the star!”",c:"Star card: cut a star, write the verse and give it to someone as a gift."},
+{t:"Review Party",e:"🎉",ref:"Psalm 100:1",v:"Make a joyful noise unto the LORD, all ye lands.",
+ w:[["🎵","sing"],["🎁","gift"],["🏆","winner"],["🎈","balloon"],["📖","Bible"],["🙏","pray"]],
+ s:"I can say... I can sing... I can pray!",story:"Retell the best stories from Lessons 1–9 with picture cards in a circle. Each child picks a card and says one sentence about it.",
+ g:"Review stations (10 min each): vocabulary memory match, verse puzzle, “Who am I?” guessing, story sequencing.",c:"Certificate time: each child decorates a “Super English Star” certificate and shows their favourite verse."}
+];
+
+const plan=l=>[
+ [10,"Welcome and warm-up","Greet every child with “Good morning! How are you?” Sing a hello song and pray a short prayer in simple English."],
+ [15,"Picture walk and vocabulary","Show the six picture cards. Say each word, children repeat 3 times (whisper, shout, silly voice). Use TPR actions for each word."],
+ [15,"Bible story: "+l.t,l.story],
+ [10,"Memory verse "+l.ref,"Say the verse line by line with actions. Erase one word at a time until children say it from memory."],
+ [5,"Snack and stretch","Water break and a short action song (“Head, shoulders, knees and toes”)."],
+ [20,"Game and craft",l.g+" Then: "+l.c],
+ [10,"Speak and review","Practise the key sentence in pairs, then show it to the class. Ask 3 questions about the story (“Who? What? How did he feel?”)."],
+ [5,"Closing prayer and goodbye","Pray together, hand out a small sticker and sing a goodbye song. Say “See you next Sunday!”"]
+];
+
+const tabs=document.getElementById('tabs'),main=document.getElementById('main');
+let cur=0;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function render(i){
+ cur=i;const l=L[i];
+ [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+ main.innerHTML=`<section class="panel">
+ <div class="top"><span class="big" aria-hidden="true">${l.e}</span><div><div class="meta">Lesson ${i+1} of 10 · 90 minutes</div><h2>${l.t}</h2></div></div>
+ <div class="verse">“${l.v}”<b>${l.ref}</b><button class="tool alt" style="margin-top:.6rem" data-say="${l.v.replace(/"/g,'&quot;')}">🔊 Listen to the verse</button></div>
+ <h3>Picture words</h3>
+ <div class="cards">${l.w.map(([e,w])=>`<button class="card" data-say="${w}" aria-label="${w}"><span class="e">${e}</span><span class="w">${w}</span></button>`).join('')}</div>
+ <p class="hint">Tap a card to hear the word. Print the cards in the lesson as flashcards.</p>
+ <h3>Key sentence</h3><div class="say">${l.s}</div>
+ <h3>Lesson plan (90 minutes)</h3>
+ <ul class="time">${plan(l).map(([m,h,d],k)=>`<li><label><input type="checkbox" aria-label="Done"><span><span class="m">${m} min</span><b>${h}</b><br>${d}</span></label></li>`).join('')}</ul>
+ <div class="two"><div class="box"><h4>🎲 Game</h4>${l.g}</div><div class="box"><h4>✂️ Craft</h4>${l.c}</div></div>
+ <div class="tools">
+  ${i>0?'<button class="tool alt" id="prev">◀ Previous lesson</button>':''}
+  ${i<9?'<button class="tool" id="next">Next lesson ▶</button>':''}
+  <button class="tool alt" onclick="window.print()">🖨️ Print</button>
+ </div></section>`;
+ const p=document.getElementById('prev'),n=document.getElementById('next');
+ if(p)p.onclick=()=>go(i-1);if(n)n.onclick=()=>go(i+1);
+ scrollTo({top:0});location.hash='l'+(i+1);
+}
+function go(i){render(i)}
+L.forEach((l,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=l.t;b.setAttribute('aria-label','Lesson '+(i+1)+': '+l.t);b.onclick=()=>go(i);tabs.appendChild(b)});
+main.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)speak(s.dataset.say)});
+const h=parseInt((location.hash.match(/l(\d+)/)||[])[1]);
+render(h>=1&&h<=10?h-1:0);
+</script>
+</body>
+</html>
